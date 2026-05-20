@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="EasyDocs - Fast and reliable online documentation assistance. Government forms, scholarships, PAN/Aadhaar, ticket booking, resume help.">
+  <title>EasyDocs • Online Documentation & Digital Assistance</title>
+  <!-- Font Awesome CDN for elegant icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 30%, #fff5f8 60%, #ffeef4 100%);
+      color: #4a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* animated gradient background overlay - light pink gradient */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 25% 35%, rgba(255, 182, 193, 0.25) 0%, transparent 40%),
+                  radial-gradient(circle at 75% 65%, rgba(255, 160, 180, 0.28) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(255, 200, 210, 0.18) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+      animation: subtleShift 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes subtleShift {
+      0% { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* glassmorphism base - pink toned */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(180, 100, 130, 0.1), 0 0 0 1px rgba(210, 120, 150, 0.15);
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      margin-top: 1.2rem;
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 32px rgba(160, 90, 120, 0.1);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #b3446c, #d65a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #5c3048;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 1.05rem;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c94b6c, #e07a94);
+      transition: 0.3s;
+      margin-top: 4px;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: #3d1f2e;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #5c3048;
+      background: none;
+      border: none;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 3rem 0 4rem;
+      padding: 2rem 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #3d1f2e, #b3446c, #d65a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      color: #5c3a4a;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.9rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b3446c, #d65a7a);
+      color: white;
+      box-shadow: 0 8px 22px rgba(179, 68, 108, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #c94b6c, #e07a94);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(179, 68, 108, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #b3446c;
+      color: #b3446c;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(179, 68, 108, 0.08);
+      border-color: #8e2e4f;
+      color: #8e2e4f;
+      transform: translateY(-3px);
+    }
+
+    /* sections */
+    section {
+      margin: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 650;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #3d1f2e, #b3446c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 2rem 1.5rem;
+      border-radius: 2rem;
+      transition: transform 0.3s, box-shadow 0.4s, background 0.3s;
+      text-align: center;
+      color: #4a2c3e;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 28px 44px rgba(179, 68, 108, 0.18);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #c94b6c, #e07a94);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: #3d1f2e;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 2rem;
+    }
+
+    .why-item {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+      padding: 2rem;
+      border-radius: 1.8rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #4a2c3e;
+    }
+
+    .why-item i {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #b3446c, #d65a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    /* terms cards */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .term-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      transition: 0.3s;
+      color: #4a2c3e;
+    }
+
+    .term-card:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: #d65a7a;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+    }
+
+    .contact-info {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(16px);
+      padding: 2.5rem;
+      border-radius: 2rem;
+      min-width: 280px;
+      flex: 1;
+      color: #4a2c3e;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: 0.3s;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:hover {
+      background: #1da851;
+      transform: scale(1.04);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid rgba(200, 130, 150, 0.2);
+      margin-top: 3rem;
+      color: #5c3a4a;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      z-index: 200;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.1);
+      background: #1da851;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(26px);
+        border-radius: 2rem;
+        padding: 2rem;
+        gap: 1.8rem;
+        box-shadow: 0 20px 40px rgba(160, 90, 120, 0.15);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">EasyDocs</div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <h1>Fast & Reliable Online Documentation Assistance</h1>
+      <p>We help you complete online applications, digital documentation, and essential online services quickly and securely.</p>
+      <div class="btn-group">
+        <a href="#services" class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
+        <button id="viewPriceBtn" class="btn btn-outline"><i class="fas fa-file-pdf"></i> View Price Chart</button>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-landmark"></i><h3>Government Forms</h3><p>Assistance with official forms & applications.</p></div>
+        <div class="service-card"><i class="fas fa-graduation-cap"></i><h3>Scholarship Applications</h3><p>Help with scholarship forms & submissions.</p></div>
+        <div class="service-card"><i class="fas fa-globe"></i><h3>Online Registrations</h3><p>Portal registrations & profile creation.</p></div>
+        <div class="service-card"><i class="fas fa-pen-alt"></i><h3>Exam Form Fill-up</h3><p>Accurate exam application processing.</p></div>
+        <div class="service-card"><i class="fas fa-id-card"></i><h3>PAN & Aadhaar Assistance</h3><p>Correction, update & application support.</p></div>
+        <div class="service-card"><i class="fas fa-ticket-alt"></i><h3>Ticket Booking</h3><p>Train, bus & event ticket assistance.</p></div>
+        <div class="service-card"><i class="fas fa-file-pdf"></i><h3>PDF & Document Services</h3><p>Editing, conversion & formatting.</p></div>
+        <div class="service-card"><i class="fas fa-user-tie"></i><h3>Resume & Profile</h3><p>Resume upload & professional profile help.</p></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section>
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="why-grid">
+        <div class="why-item"><i class="fas fa-bolt"></i><h4>Fast Service</h4><p>Quick turnaround on every request.</p></div>
+        <div class="why-item"><i class="fas fa-shield-alt"></i><h4>Secure Document Handling</h4><p>Your data stays confidential.</p></div>
+        <div class="why-item"><i class="fas fa-tags"></i><h4>Affordable Pricing</h4><p>Transparent & budget-friendly.</p></div>
+        <div class="why-item"><i class="fab fa-whatsapp"></i><h4>WhatsApp Support</h4><p>Real-time chat assistance.</p></div>
+        <div class="why-item"><i class="fas fa-check-circle"></i><h4>Trusted Assistance</h4><p>Reliable & verified process.</p></div>
+        <div class="why-item"><i class="fas fa-headset"></i><h4>Responsive Support</h4><p>Always here to help you.</p></div>
+      </div>
+    </section>
+
+    <!-- Terms & Conditions -->
+    <section id="terms">
+      <h2 class="section-title">Terms & Conditions</h2>
+      <div class="terms-grid">
+        <div class="term-card"><i class="fas fa-info-circle" style="color:#b3446c; margin-bottom:0.8rem; font-size:1.5rem;"></i> EasyDocs provides assistance & support for online applications/services only.</div>
+        <div class="term-card"><i class="fas fa-exclamation-triangle" style="color:#e69500;"></i> Approval of government schemes or applications is not guaranteed.</div>
+        <div class="term-card"><i class="fas fa-user-check" style="color:#b3446c;"></i> Users must provide accurate information and valid documents.</div>
+        <div class="term-card"><i class="fas fa-coins" style="color:#b3446c;"></i> Service charges depend on type and complexity of work.</div>
+        <div class="term-card"><i class="fas fa-lock" style="color:#b3446c;"></i> Documents are handled confidentially and never shared.</div>
+        <div class="term-card"><i class="fas fa-credit-card" style="color:#b3446c;"></i> Payments may be collected after successful completion.</div>
+        <div class="term-card"><i class="fas fa-server" style="color:#b3446c;"></i> Not responsible for delays caused by government portals or third-party sites.</div>
+        <div class="term-card"><i class="fas fa-ban" style="color:#c93c3c;"></i> Fraudulent or illegal requests will not be accepted.</div>
+        <div class="term-card"><i class="fas fa-handshake" style="color:#b3446c;"></i> By using the service, users agree to these terms.</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3 style="margin-bottom:0.3rem; font-size:1.8rem; color:#3d1f2e;">Shamik Das</h3>
+          <p style="margin-bottom:0.2rem; color:#b3446c; font-weight:500;">Developer</p>
+          <p style="margin-bottom:1.8rem;"><i class="fab fa-whatsapp" style="color:#25D366; margin-right:0.4rem;"></i> <strong>WhatsApp:</strong> 8617576837</p>
+          
+          <h3 style="margin-bottom:0.3rem; font-size:1.8rem; color:#3d1f2e;">Raja Saha</h3>
+          <p style="margin-bottom:0.2rem; color:#b3446c; font-weight:500;">Co-Developer</p>
+          <p style="margin-bottom:1.8rem;"><i class="fab fa-whatsapp" style="color:#25D366; margin-right:0.4rem;"></i> <strong>WhatsApp:</strong> 7047278344</p>
+          
+          <a href="https://wa.me/918617576837" target="_blank" class="whatsapp-btn" style="margin-top:0.5rem; display: inline-flex; margin-right:0.8rem;">
+            <i class="fab fa-whatsapp"></i> Chat Shamik
+          </a>
+          <a href="https://wa.me/917047278344" target="_blank" class="whatsapp-btn" style="margin-top:0.5rem; display: inline-flex;">
+            <i class="fab fa-whatsapp"></i> Chat Raja
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="margin-bottom:1rem; font-weight:600; font-size:1.4rem; background: linear-gradient(135deg, #b3446c, #d65a7a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EasyDocs</div>
+      <p style="color:#5c3a4a;">Quick, trusted digital documentation assistance.</p>
+      <div style="margin:1.5rem 0; display:flex; gap:2rem; justify-content:center; flex-wrap:wrap;">
+        <a href="#home" style="color:#b3446c;">Home</a>
+        <a href="#services" style="color:#b3446c;">Services</a>
+        <a href="#terms" style="color:#b3446c;">Terms</a>
+        <a href="#contact" style="color:#b3446c;">Contact</a>
+      </div>
+      <p style="font-size:0.85rem; color:#8e5a6e;">© 2026 EasyDocs. All rights reserved. | Disclaimer: EasyDocs is an independent assistance service and not affiliated with government entities.</p>
+    </footer>
+  </div>
+
+  <!-- Floating WhatsApp - primary contact Shamik -->
+  <a href="https://wa.me/918617576837" target="_blank" class="floating-wa" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    (function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+          });
+        });
+      }
+
+      const priceBtn = document.getElementById('viewPriceBtn');
+      if (priceBtn) {
+        priceBtn.addEventListener('click', function() {
+          window.open('Price_Chart_EasyDocs.pdf', '_blank');
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      const revealElements = document.querySelectorAll('.service-card, .why-item, .term-card, .contact-info');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+      });
+
+      window.addEventListener('load', () => {
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 50) {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
